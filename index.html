@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALALANG_eaLab2 - Busking Survey Form</title>
+    <style>
+        :root {
+            --midnight-purple: #1a0b2e;
+            --deep-purple-surface: #25123e;
+            --lavender: #b39ddb;
+            --lavender-glow: #e1d5f5;
+            --white: #ffffff;
+            --smooth-transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+        body {
+            background-color: var(--midnight-purple);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: var(--deep-purple-surface);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(179, 157, 219, 0.2);
+            overflow: hidden;
+        }
+
+        .abstract-header {
+            position: relative;
+            height: 160px;
+            background: linear-gradient(135deg, #150727 0%, #2e114d 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 40px;
+            border-bottom: 2px solid var(--lavender);
+        }
+
+        .header-text { position: relative; z-index: 2; }
+        .header-text h1 { font-size: 2.2rem; color: var(--white); }
+        .header-text p { color: var(--lavender); font-size: 0.9rem; text-transform: uppercase; }
+
+        form { padding: 35px; }
+        .form-section-title {
+            font-size: 1.1rem; color: var(--lavender); margin: 20px 0 15px 0;
+            text-transform: uppercase; border-bottom: 1px solid rgba(179, 157, 219, 0.2); padding-bottom: 5px;
+        }
+        .form-group { margin-bottom: 22px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--lavender-glow); }
+
+        input[type="text"], input[type="number"], input[type="email"], select, textarea {
+            width: 100%; padding: 12px; background: rgba(26, 11, 46, 0.5);
+            border: 1px solid rgba(179, 157, 219, 0.3); border-radius: 8px; color: var(--white);
+        }
+
+        .selection-group { display: flex; flex-direction: column; gap: 10px; }
+        .selection-label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        
+        button {
+            width: 100%; padding: 14px; font-weight: bold; border: none; border-radius: 8px;
+            cursor: pointer; background-color: var(--lavender); color: var(--midnight-purple);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <div class="abstract-header">
+            <div class="header-text">
+                <h1>Buskers Busking Survey</h1>
+                <p>Main Road Records & Music Group</p>
+            </div>
+        </div>
+
+        <form action="https://script.google.com/macros/s/AKfycbyaxm5Ep01u1iyvMIAbM-DzKgVdEMQUEjy6vZr5iABJ5iwPBliORGw35ckpU_ZW61c7FA/exec" method="POST">
+            <div class="form-section-title">1. Student Personal Information</div>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="Name" name="Name" required>
+            </div>
+            <div class="form-group">
+                <label for="studentnumber">Student Number</label>
+                <input type="number" id="StudentNumber" name="StudentNumber" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="Age" name="Age" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="Email" name="Email" required>
+            </div>
+
+            <div class="form-section-title">2. Performance Preference</div>
+            <div class="form-group" id="Genre">
+                <label>Primary Music Genre Selection</label>
+                <div class="selection-group">
+                    <label class="selection-label"><input type="checkbox" name="Genre" value="Acoustic"> Acoustic Full-band OPM</label>
+                    <label class="selection-label"><input type="checkbox" name="Genre" value="Fingerstyle"> Fingerstyle Indie OPM</label>
+                    <label class="selection-label"><input type="checkbox" name="Genre" value="Ambient"> Ambient Jazz OPM</label>
+                </div>
+            </div>
+
+            <div class="form-section-title">3. Audience Interactions</div>
+            <div class="form-group" id="Interactions">
+                <label>Which band has a good crowd interaction?</label>
+                <div class="selection-group">
+                    <label class="selection-label"><input type="radio" name="Band" value="Wailers"> The Wailers</label>
+                    <label class="selection-label"><input type="radio" name="Band" value="Ascents"> Ascents</label>
+                    <label class="selection-label"><input type="radio" name="Band" value="Merlin"> Merlin Jazz Group</label>
+                </div>
+            </div>
+
+            <div class="form-section-title">4. Performance Experience</div>
+            <div class="form-group">
+                <select id="Experience" name="Experience" required>
+                    <option value="" disabled selected></option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                    <option value="Poor">Poor</option>
+                </select>
+            </div>
+
+            <div class="form-section-title">5. Band Rating</div>
+            <div class="form-group">
+                <select id="BandRating" name="BandRating" required>
+                    <option value="" disabled selected></option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                    <option value="Poor">Poor</option>
+                </select>
+            </div>
+
+            <div class="form-section-title">6. Sounds and Setting</div>
+            <div class="form-group">
+                <select id="Sounds" name="Sounds" required>
+                    <option value="" disabled selected></option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                    <option value="Poor">Poor</option>
+                </select>
+            </div>
+
+            <div class="form-section-title">7. Additional Feedback</div>
+            <div class="form-group">
+                <textarea id="Comments" name="Comments" placeholder="Share your suggestions here..."></textarea>
+            </div>
+
+    <button type="submit" id="submitButton">Submit Data</button>
+    <button type="reset">Reset</button>
+
+</form>
+    </div>
+</body>
+</html>
